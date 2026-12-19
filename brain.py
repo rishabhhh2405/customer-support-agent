@@ -28,7 +28,7 @@ for i, item in enumerate(FAQ):
         TRAIN_IDX.append(i)
 
 # Step 2: turn all those questions into TF-IDF numbers (done once).
-VECTORIZER = TfidfVectorizer(lowercase=True, ngram_range=(1, 2))
+VECTORIZER = TfidfVectorizer(lowercase=True, ngram_range=(1, 2), stop_words="english")
 MATRIX = VECTORIZER.fit_transform(TRAIN_TEXTS)
 
 
@@ -160,7 +160,7 @@ def get_reply(message):
         return result
 
     # Step 5: fallback
-    if len(message.split()) <= 2:
+    if len(message.split()) <= 3:
         result["reply"] = ("Could you tell me a bit more? I can help with orders, "
                            "returns, refunds, shipping, payments and your account.")
         result["action"] = "clarify"
