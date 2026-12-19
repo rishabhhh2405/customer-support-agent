@@ -1,0 +1,97 @@
+[
+  {
+    "id": "greeting",
+    "questions": ["hi", "hello", "hey", "good morning", "good evening", "hello there"],
+    "answer": "Hello! 👋 Welcome to ShopEasy support. I can help with orders, returns, shipping, payments and more. What can I help you with?"
+  },
+  {
+    "id": "thanks",
+    "questions": ["thanks", "thank you", "thanks a lot", "ok thanks", "great thank you"],
+    "answer": "You're welcome! 😊 Is there anything else I can help you with?"
+  },
+  {
+    "id": "return_policy",
+    "questions": ["what is your return policy", "can I return a product", "how do I return an item", "return policy", "I want to return my order"],
+    "answer": "You can return most items within 7 days of delivery. The item must be unused and in its original packaging. Go to 'My Orders', select the item and click 'Return'."
+  },
+  {
+    "id": "refund_time",
+    "questions": ["when will I get my refund", "how long does a refund take", "refund time", "I have not received my refund", "how many days for refund"],
+    "answer": "Refunds are processed within 5-7 business days after we receive the returned item. The money goes back to your original payment method."
+  },
+  {
+    "id": "shipping_charges",
+    "questions": ["what are the shipping charges", "delivery charges", "is delivery free", "how much is shipping", "do you charge for delivery"],
+    "answer": "Delivery is free on orders above ₹499. For orders below ₹499, a delivery fee of ₹49 applies."
+  },
+  {
+    "id": "delivery_time",
+    "questions": ["how long does delivery take", "when will my order arrive", "delivery time", "how many days for delivery", "expected delivery date"],
+    "answer": "Orders are usually delivered within 3-5 business days. Metro cities may get delivery in 2-3 days."
+  },
+  {
+    "id": "payment_methods",
+    "questions": ["what payment methods do you accept", "can I pay with UPI", "do you accept credit cards", "payment options", "how can I pay"],
+    "answer": "We accept UPI, debit and credit cards, net banking, popular wallets and Cash on Delivery."
+  },
+  {
+    "id": "cash_on_delivery",
+    "questions": ["do you have cash on delivery", "is COD available", "can I pay when the order arrives", "cash on delivery"],
+    "answer": "Yes, Cash on Delivery is available on orders up to ₹5,000. A small COD fee of ₹30 may apply."
+  },
+  {
+    "id": "cancel_order",
+    "questions": ["how do I cancel my order", "I want to cancel my order", "cancel order", "can I cancel after ordering", "cancellation policy"],
+    "answer": "You can cancel an order before it is shipped. Go to 'My Orders', select the order and click 'Cancel'. If it has already shipped, you can refuse delivery or return it after delivery."
+  },
+  {
+    "id": "exchange",
+    "questions": ["can I exchange my product", "how do I exchange an item", "I want a different size", "exchange policy", "replace my product"],
+    "answer": "Exchanges are available within 7 days of delivery for size or colour changes, subject to stock availability. Go to 'My Orders' and select 'Exchange'."
+  },
+  {
+    "id": "damaged_item",
+    "questions": ["my product is damaged", "I received a broken item", "the item arrived damaged", "product is defective", "item is not working"],
+    "answer": "We're sorry about that! Please share your order ID and a photo of the damaged item at support@shopeasy.example within 48 hours of delivery, and we'll arrange a free replacement or refund."
+  },
+  {
+    "id": "wrong_item",
+    "questions": ["I received the wrong item", "wrong product delivered", "this is not what I ordered", "different item received"],
+    "answer": "Sorry for the mix-up! Please share your order ID and a photo of the item you received at support@shopeasy.example and we'll send the correct item at no extra cost."
+  },
+  {
+    "id": "track_order",
+    "questions": ["how do I track my order", "where is my order", "track my package", "order tracking", "order status"],
+    "answer": "To check your order status, just type your order ID here (for example ORD1001). You can also track it from 'My Orders' on our website."
+  },
+  {
+    "id": "change_address",
+    "questions": ["can I change my delivery address", "I entered the wrong address", "change shipping address", "update address"],
+    "answer": "You can change the delivery address before the order is shipped. Go to 'My Orders', select the order and click 'Edit Address'. After shipping, the address can't be changed."
+  },
+  {
+    "id": "coupon",
+    "questions": ["how do I use a coupon code", "my promo code is not working", "discount code", "where do I enter a coupon", "offers and discounts"],
+    "answer": "Enter your coupon code in the 'Apply Coupon' box at checkout. Coupons have an expiry date and a minimum order value, so please check the coupon terms if it doesn't apply."
+  },
+  {
+    "id": "forgot_password",
+    "questions": ["I forgot my password", "how do I reset my password", "cannot login to my account", "password reset", "unable to sign in"],
+    "answer": "Click 'Forgot Password' on the login page, enter your registered email or phone number, and we'll send you a reset link or OTP."
+  },
+  {
+    "id": "invoice",
+    "questions": ["how do I get my invoice", "I need a bill for my order", "download invoice", "GST invoice", "where can I find my receipt"],
+    "answer": "You can download your invoice from 'My Orders' once the order is shipped. It is also sent to your registered email."
+  },
+  {
+    "id": "working_hours",
+    "questions": ["what are your working hours", "when is customer support available", "what time do you open", "support timings", "are you open on Sunday"],
+    "answer": "Our human support team is available Monday to Saturday, 9 AM to 6 PM IST. I'm available 24/7 to help with common questions."
+  },
+  {
+    "id": "contact_info",
+    "questions": ["how can I contact you", "customer care number", "support email", "contact details", "phone number for support"],
+    "answer": "You can reach us at support@shopeasy.example or call 1800-000-0000 (Mon-Sat, 9 AM-6 PM IST)."
+  }
+]
