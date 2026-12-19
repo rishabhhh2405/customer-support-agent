@@ -38,3 +38,14 @@ def find_best_faq(message):
     scores = cosine_similarity(message_vector, MATRIX)[0]
     best = scores.argmax()
     return FAQ[TRAIN_IDX[best]], float(scores[best])
+
+# ---------- Day 4: order ID detection ----------
+import re
+
+ORDER_ID_PATTERN = re.compile(r"\bORD\d{3,6}\b", re.IGNORECASE)
+
+
+def extract_order_id(message):
+    """Find an order ID like ORD1003 in a message. Returns it in capitals, or None."""
+    match = ORDER_ID_PATTERN.search(message)
+    return match.group(0).upper() if match else None
