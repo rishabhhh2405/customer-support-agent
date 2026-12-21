@@ -103,3 +103,143 @@ def save_chat(session_id, role, message):
     )
     conn.commit()
     conn.close()
+
+# ---------- Day 7: admin dashboard helpers ----------
+def get_tickets(status=None):
+    """Return tickets (newest first). Pass status='open' or 'resolved' to filter."""
+    conn = get_connection()
+    if status:
+        rows = conn.execute(
+            "SELECT * FROM tickets WHERE status = ? ORDER BY id DESC", (status,)
+        ).fetchall()
+    else:
+        rows = conn.execute("SELECT * FROM tickets ORDER BY id DESC").fetchall()
+    conn.close()
+    return [dict(row) for row in rows]
+
+
+def update_ticket_status(ticket_id, status):
+    """Change a ticket's status, e.g. 'open' or 'resolved'."""
+    conn = get_connection()
+    conn.execute("UPDATE tickets SET status = ? WHERE id = ?", (status, ticket_id))
+    conn.commit()
+    conn.close()
+
+
+def get_unanswered():
+    """Customer messages the bot could not answer (tickets created by the fallback)."""
+    conn = get_connection()
+    rows = conn.execute(
+        "SELECT id, customer_message, created_at FROM tickets "
+        "WHERE reason = 'bot could not find an answer' ORDER BY id DESC"
+    ).fetchall()
+    conn.close()
+    return [dict(row) for row in rows]
+
+
+def get_stats():
+    """Numbers for the top of the dashboard."""
+    conn = get_connection()
+    stats = {
+        "sessions": conn.execute("SELECT COUNT(DISTINCT session_id) FROM chats").fetchone()[0],
+        "user_messages": conn.execute("SELECT COUNT(*) FROM chats WHERE role = 'user'").fetchone()[0],
+        "total_tickets": conn.execute("SELECT COUNT(*) FROM tickets").fetchone()[0],
+        "open_tickets": conn.execute("SELECT COUNT(*) FROM tickets WHERE status = 'open'").fetchone()[0],
+        "high_open": conn.execute(
+            "SELECT COUNT(*) FROM tickets WHERE status = 'open' AND priority = 'high'"
+        ).fetchone()[0],
+    }
+    conn.close()
+    return stats
+
+
+def get_sessions():
+    """List of conversations, newest first."""
+    conn = get_connection()
+    rows = conn.execute(
+        "SELECT session_id, MIN(created_at) AS started, COUNT(*) AS messages "
+        "FROM chats GROUP BY session_id ORDER BY started DESC"
+    ).fetchall()
+    conn.close()
+    return [dict(row) for row in rows]
+
+
+def get_chat_history(session_id):
+    """All messages of one conversation, oldest first."""
+    conn = get_connection()
+    rows = conn.execute(
+        "SELECT role, message, created_at FROM chats WHERE session_id = ? ORDER BY id",
+        (session_id,),
+    ).fetchall()
+    conn.close()
+    return [dict(row) for row in rows]
+
+# ---------- Day 7: admin dashboard helpers ----------
+def get_tickets(status=None):
+    """Return tickets (newest first). Pass status='open' or 'resolved' to filter."""
+    conn = get_connection()
+    if status:
+        rows = conn.execute(
+            "SELECT * FROM tickets WHERE status = ? ORDER BY id DESC", (status,)
+        ).fetchall()
+    else:
+        rows = conn.execute("SELECT * FROM tickets ORDER BY id DESC").fetchall()
+    conn.close()
+    return [dict(row) for row in rows]
+
+
+def update_ticket_status(ticket_id, status):
+    """Change a ticket's status, e.g. 'open' or 'resolved'."""
+    conn = get_connection()
+    conn.execute("UPDATE tickets SET status = ? WHERE id = ?", (status, ticket_id))
+    conn.commit()
+    conn.close()
+
+
+def get_unanswered():
+    """Customer messages the bot could not answer (tickets created by the fallback)."""
+    conn = get_connection()
+    rows = conn.execute(
+        "SELECT id, customer_message, created_at FROM tickets "
+        "WHERE reason = 'bot could not find an answer' ORDER BY id DESC"
+    ).fetchall()
+    conn.close()
+    return [dict(row) for row in rows]
+
+
+def get_stats():
+    """Numbers for the top of the dashboard."""
+    conn = get_connection()
+    stats = {
+        "sessions": conn.execute("SELECT COUNT(DISTINCT session_id) FROM chats").fetchone()[0],
+        "user_messages": conn.execute("SELECT COUNT(*) FROM chats WHERE role = 'user'").fetchone()[0],
+        "total_tickets": conn.execute("SELECT COUNT(*) FROM tickets").fetchone()[0],
+        "open_tickets": conn.execute("SELECT COUNT(*) FROM tickets WHERE status = 'open'").fetchone()[0],
+        "high_open": conn.execute(
+            "SELECT COUNT(*) FROM tickets WHERE status = 'open' AND priority = 'high'"
+        ).fetchone()[0],
+    }
+    conn.close()
+    return stats
+
+
+def get_sessions():
+    """List of conversations, newest first."""
+    conn = get_connection()
+    rows = conn.execute(
+        "SELECT session_id, MIN(created_at) AS started, COUNT(*) AS messages "
+        "FROM chats GROUP BY session_id ORDER BY started DESC"
+    ).fetchall()
+    conn.close()
+    return [dict(row) for row in rows]
+
+
+def get_chat_history(session_id):
+    """All messages of one conversation, oldest first."""
+    conn = get_connection()
+    rows = conn.execute(
+        "SELECT role, message, created_at FROM chats WHERE session_id = ? ORDER BY id",
+        (session_id,),
+    ).fetchall()
+    conn.close()
+    return [dict(row) for row in rows]
