@@ -4,7 +4,7 @@ A customer support chatbot that answers FAQs, tracks orders, detects unhappy cus
 
 **Built with zero paid AI services.** Instead of a paid LLM API it uses classic NLP (TF-IDF and VADER sentiment), so it runs for free and every decision is explainable.
 
-**🔴 Live demo:** YOUR-APP-URL
+**🔴 Live demo:** https://shopeasy-support.streamlit.app/
 
 ## Screenshots
 
