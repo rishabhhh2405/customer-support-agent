@@ -1,3 +1,5 @@
+import hmac
+
 import streamlit as st
 
 from database import (
@@ -11,6 +13,35 @@ from database import (
 )
 
 st.set_page_config(page_title="Admin - ShopEasy Support", page_icon="🛠️", layout="wide")
+
+
+def require_password():
+    """Show a login box until the correct admin password is entered."""
+    if st.session_state.get("admin_ok"):
+        return
+
+    try:
+        correct = str(st.secrets["ADMIN_PASSWORD"])
+    except Exception:
+        st.error(
+            "Admin password is not set. Add ADMIN_PASSWORD to .streamlit/secrets.toml "
+            "(locally) or to the app's Secrets (on Streamlit Cloud)."
+        )
+        st.stop()
+
+    st.title("🔒 Admin login")
+    password = st.text_input("Password", type="password")
+    if password:
+        if hmac.compare_digest(password.encode(), correct.encode()):
+            st.session_state.admin_ok = True
+            st.rerun()
+        else:
+            st.error("Wrong password.")
+    st.stop()
+
+
+require_password()
+
 init_db()
 
 st.title("🛠️ Admin Dashboard")
